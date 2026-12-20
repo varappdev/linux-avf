@@ -15,7 +15,6 @@
 # The package is built by makepkg in an Arch Linux ARM root of its own, in cache/buildroot. That needs
 # no root: it uses a user namespace, and on other machines than ARM ones, qemu-user's binfmt handler.
 set -euo pipefail
-shopt -s extglob
 
 self=$(realpath "${BASH_SOURCE[0]}")
 top=${self%/*}
@@ -135,7 +134,7 @@ build_package() {
 build_image() {
   local packages
   shopt -s nullglob
-  packages=("$out"/linux-avf-[0-9]*.pkg.tar.!(*.sig))
+  packages=("$out"/linux-avf-[0-9]*.pkg.tar.{xz,zst,gz})
   ((${#packages[@]} == 1)) || die "expected one linux-avf package in $out, found ${#packages[@]}"
   say 'Making the disk image'
   "$top/build-image.sh" "$rootfs" "${packages[0]}" "$out" "${SIZE:-16G}"
