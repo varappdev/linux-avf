@@ -1,0 +1,13 @@
+# Downloads and build roots, and results
+/cache/
+/out/
+/image/
+# Left by makepkg and update-config.py
+/linux-*/
+/src/
+/pkg/
+*.pkg.tar.*
+*.tar.xz
+*.tar.sign
+*.log
+__pycache__/
