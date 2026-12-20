@@ -7,7 +7,7 @@ never see, plus the few it needs that the stock kernel lacks.
 ## Building
 
 ```sh
-git clone <this repository> linux-avf && cd linux-avf
+git clone https://github.com/varappdev/linux-avf.git && cd linux-avf
 ./build.sh
 ```
 
